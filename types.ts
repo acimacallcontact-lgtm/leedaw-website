@@ -1,49 +1,43 @@
-import React from 'react';
+export interface ServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  iconName: 'Sun' | 'Thermometer' | 'BrickWall' | 'Euro' | 'Leaf';
+}
 
-export interface SimulationData {
-  // Step 1: Project
+export interface GalleryItem {
+  id: number;
+  title: string;
+  category: string;
+  imageUrl: string;
+}
+
+export enum ProjectType {
+  SOLAR = 'Solaire Photovoltaïque',
+  HEATING = 'Pompe à Chaleur',
+  INSULATION = 'Isolation Thermique',
+  GLOBAL = 'Rénovation Globale'
+}
+
+export enum HousingType {
+  HOUSE = 'Maison',
+  APARTMENT = 'Appartement'
+}
+
+export interface SimulationFormData {
   projectType: string;
   zipCode: string;
-  
-  // Step 2: Household
-  housingType: 'Maison' | 'Appartement' | '';
+  housingType: string;
   constructionYear: string;
-  energySource: string;
-  ownerStatus: 'Propriétaire' | 'Locataire' | '';
-  
-  // Step 3: Contact
+  incomeRange: string;
   firstName: string;
   lastName: string;
   email: string;
   phone: string;
 }
 
-export enum SimulationStep {
-  PROJECT = 1,
-  HOUSEHOLD = 2,
-  CONTACT = 3,
-  SUCCESS = 4
-}
-
-export interface ServiceItem {
-  id: number;
-  slug: string;
-  title: string;
-  shortDescription: string;
-  icon: React.ElementType;
-  // Rich content fields
-  heroImage: string;
-  fullDescription: string;
-  benefits: string[];
-  contentImage: string;
-  detailsTitle: string;
-  detailsText: string;
-}
-
-export interface Testimonial {
-  id: number;
-  name: string;
-  location: string;
-  rating: number;
-  text: string;
+export interface StepProps {
+  formData: SimulationFormData;
+  updateFields: (fields: Partial<SimulationFormData>) => void;
+  errors: Partial<Record<keyof SimulationFormData, string>>;
 }
